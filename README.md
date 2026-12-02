@@ -42,12 +42,15 @@ Los notebooks se ejecutan **en orden** y cada uno usa los datos que deja el ante
 >
 > **Atajo:** el repositorio ya trae la capa limpia (`data/clean/`) y el DW comprimido. Para revisar el análisis basta
 > con correr 04, 05 y 06: cada uno descomprime el DW solo.
+>
+> **Si se usa el .zip de EVA:** no trae `data/` (por el límite de 20 MB), así que no sirve el atajo: hay que correr
+> desde `01_ingesta` (o tomar `data/` desde GitHub).
 
 ### Requisitos previos
 
 | Qué      | Detalle                                                                                                         |
 | -------- | --------------------------------------------------------------------------------------------------------------- |
-| Python   | **3.12** (el mismo de Colab). Sirve de 3.10 a 3.13; **no 3.14**, porque `ydata-profiling` todavía no lo soporta |
+| Python   | **3.12** en local (Colab usa 3.13). Sirve de 3.10 a 3.13; **no 3.14**, porque `ydata-profiling` todavía no lo soporta |
 | Git      | Para clonar el repositorio (también se puede descargar como .zip desde GitHub)                                  |
 | Internet | Los notebooks leen los datos crudos desde las URL raw                                                           |
 | Memoria  | ~2 GB de RAM libres                                                                                             |
@@ -60,21 +63,20 @@ scikit-learn 1.9.1, statsmodels 0.15.0, streamlit 1.67.0 y plotly 7.1.0.
 Colab ya trae pandas, pyarrow, matplotlib, scikit-learn y statsmodels; `00_exploracion` instala `ydata-profiling` en su
 propia celda.
 
-1. Abrir un notebook del proyecto en Colab: _Archivo → Abrir cuaderno → GitHub_ y pegar la URL del repositorio
-   (`https://github.com/Maanuus/Proyecto_GD`).
-2. Agregar **arriba de todo** una celda que clone el repositorio y entre a `notebooks/` (las rutas de los notebooks son
-   relativas a esa carpeta, por ejemplo `../data/clean/...`), y ejecutarla:
+1. Abrir el notebook: _Archivo → Abrir bloc de notas → GitHub_, pegar `https://github.com/Maanuus/Proyecto_GD` y
+   elegirlo de la lista.
+2. Agregar **arriba de todo** esta celda (clona el repositorio y entra a `notebooks/`, porque las rutas son relativas a
+   esa carpeta):
    ```python
    !git clone https://github.com/Maanuus/Proyecto_GD.git /content/proyecto
    %cd /content/proyecto/notebooks
    ```
 3. _Entorno de ejecución → Ejecutar todas_.
-4. Repetir con el siguiente notebook **en el mismo entorno de ejecución** (así encuentra lo que dejó el anterior), en el
-   orden 00 → 01 → 02 → 03 → 04 → 05 → 06. En los siguientes basta con `%cd /content/proyecto/notebooks`
-   (el `git clone` se hace una sola vez).
+4. Repetir los pasos 1 a 3 con cada notebook, en orden (00 → 06). **Cada notebook de Colab corre en su propia máquina**,
+   así que la celda del paso 2 va en todos. Como el repositorio ya trae los datos, cada uno funciona por sí solo.
 
-> Si Colab pide **reiniciar la sesión** después de la celda `%pip` de `00_exploracion`, reiniciarla, volver a ejecutar
-> `%cd /content/proyecto/notebooks` y seguir desde la celda siguiente al `%pip`.
+> En `00_exploracion`, si el perfilado falla con `Numba needs NumPy 2.3 or less`: _Entorno de ejecución → Reiniciar
+> sesión_ y volver a _Ejecutar todas_. Pasa porque Colab trae NumPy 2.4 y `ydata-profiling` instala una versión menor.
 
 ### Opción B · Computador local (Windows, PowerShell)
 
@@ -94,7 +96,7 @@ todo queda instalado en el mismo lugar que usa el notebook.
    Si no se tiene Python 3.12 (o solo se tiene 3.14), crearlo con [uv](https://docs.astral.sh/uv/), que descarga
    Python 3.12 sin tocar el instalado. `--seed` deja `pip` dentro del entorno, así los pasos siguientes son iguales:
    ```powershell
-   pip install uv
+   python -m pip install uv
    uv venv --python 3.12 --seed .venv
    ```
 3. **Instalar las dependencias y Jupyter:**
