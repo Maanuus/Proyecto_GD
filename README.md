@@ -6,6 +6,10 @@ de los reportes, capa limpia en Parquet, control de calidad, un Data Warehouse e
 integrado con vacunación (Our World in Data) e indicadores del Banco Mundial, análisis de las preguntas del Comité,
 segmentación, pronóstico, alerta temprana y un tablero en Streamlit.
 
+## Presentación (vídeo)
+
+[![Presentación del proyecto](https://img.youtube.com/vi/sYOm0-3-alc/hqdefault.jpg)](https://www.youtube.com/watch?v=sYOm0-3-alc)
+
 ## Fuentes de datos
 
 Los datos crudos **no se descargan ni se guardan**: el código los lee directo desde internet. En `01_ingesta`,
