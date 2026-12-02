@@ -58,27 +58,7 @@ Los notebooks se ejecutan **en orden** y cada uno usa los datos que deja el ante
 Probado con: Python 3.12.13, pandas 2.3.3, numpy 2.3.5, pyarrow 26.0.1, matplotlib 3.10.0, ydata-profiling 4.18.4,
 scikit-learn 1.9.1, statsmodels 0.15.0, streamlit 1.67.0 y plotly 7.1.0.
 
-### Opción A · Google Colab
-
-Colab ya trae pandas, pyarrow, matplotlib, scikit-learn y statsmodels; `00_exploracion` instala `ydata-profiling` en su
-propia celda.
-
-1. Abrir el notebook: _Archivo → Abrir bloc de notas → GitHub_, pegar `https://github.com/Maanuus/Proyecto_GD` y
-   elegirlo de la lista.
-2. Agregar **arriba de todo** esta celda (clona el repositorio y entra a `notebooks/`, porque las rutas son relativas a
-   esa carpeta):
-   ```python
-   !git clone https://github.com/Maanuus/Proyecto_GD.git /content/proyecto
-   %cd /content/proyecto/notebooks
-   ```
-3. _Entorno de ejecución → Ejecutar todas_.
-4. Repetir los pasos 1 a 3 con cada notebook, en orden (00 → 06). **Cada notebook de Colab corre en su propia máquina**,
-   así que la celda del paso 2 va en todos. Como el repositorio ya trae los datos, cada uno funciona por sí solo.
-
-> En `00_exploracion`, si el perfilado falla con `Numba needs NumPy 2.3 or less`: _Entorno de ejecución → Reiniciar
-> sesión_ y volver a _Ejecutar todas_. Pasa porque Colab trae NumPy 2.4 y `ydata-profiling` instala una versión menor.
-
-### Opción B · Computador local (Windows, PowerShell)
+### Opción A · Computador local (Windows, PowerShell)
 
 Los comandos usan directamente el Python del entorno (`.venv\Scripts\python`), así que no hace falta activarlo y
 todo queda instalado en el mismo lugar que usa el notebook.
@@ -123,9 +103,29 @@ todo queda instalado en el mismo lugar que usa el notebook.
 >
 > En `00_exploracion` es normal el aviso `DeprecationWarning` al importar `ydata_profiling`: no afecta el resultado.
 
+### Opción B · Google Colab
+
+Colab ya trae pandas, pyarrow, matplotlib, scikit-learn y statsmodels; `00_exploracion` instala `ydata-profiling` en su
+propia celda.
+
+1. Abrir el notebook: _Archivo → Abrir bloc de notas → GitHub_, pegar `https://github.com/Maanuus/Proyecto_GD` y
+   elegirlo de la lista.
+2. Agregar **arriba de todo** esta celda (clona el repositorio y entra a `notebooks/`, porque las rutas son relativas a
+   esa carpeta):
+   ```python
+   !git clone https://github.com/Maanuus/Proyecto_GD.git /content/proyecto
+   %cd /content/proyecto/notebooks
+   ```
+3. _Entorno de ejecución → Ejecutar todas_.
+4. Repetir los pasos 1 a 3 con cada notebook, en orden (00 → 06). **Cada notebook de Colab corre en su propia máquina**,
+   así que la celda del paso 2 va en todos. Como el repositorio ya trae los datos, cada uno funciona por sí solo.
+
+> En `00_exploracion`, si el perfilado falla con `Numba needs NumPy 2.3 or less`: _Entorno de ejecución → Reiniciar
+> sesión_ y volver a _Ejecutar todas_. Pasa porque Colab trae NumPy 2.4 y `ydata-profiling` instala una versión menor.
+
 ## Tablero
 
-Se ejecuta en el computador, con el entorno de la opción B (Streamlit y Plotly ya quedan instalados en el paso 3,
+Se ejecuta en el computador, con el entorno de la opción A (Streamlit y Plotly ya quedan instalados en el paso 3,
 porque están en `requirements.txt`). Solo necesita `data/dw/covid_dw.zip` y `data/clean/indice_calidad_pais.parquet`,
 que vienen en el repositorio, así que no hace falta correr los notebooks antes. Desde la **raíz** del repositorio:
 
